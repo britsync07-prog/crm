@@ -28,13 +28,13 @@ export default function TopNavbar({
 
   return (
     <>
-      <header className="h-16 border-b border-blue-100 dark:border-blue-900/30 bg-white/80 dark:bg-slate-950/80 backdrop-blur px-8 flex items-center justify-between sticky top-0 z-30">
+      <header className="h-14 bg-[#f2f4f7] px-6 sm:px-9 flex items-center justify-between z-30">
         <div className="flex items-center gap-4 flex-1 text-zinc-900 dark:text-zinc-50">
           <div className="relative max-w-md w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               placeholder="Search leads, customers, meetings..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/30 text-xs focus:ring-2 focus:ring-[#012169] transition-all"
+              className="w-full pl-10 pr-4 py-2 rounded-md bg-white border border-zinc-200 text-xs focus:ring-2 focus:ring-zinc-950 transition-colors"
             />
           </div>
         </div>
@@ -44,11 +44,11 @@ export default function TopNavbar({
           {subscription?.isTrial && !subscription?.isExpired && (
             <button
               onClick={() => setIsUpgradeModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/40 text-[#012169] dark:text-blue-300 text-xs font-black uppercase tracking-wider hover:bg-blue-100 hover:border-blue-300 transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-zinc-200 text-zinc-800 text-xs font-medium hover:bg-zinc-100 transition-colors cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5 text-[#012169] dark:text-blue-400" />
               <span>Trial: {subscription.daysRemaining}d left</span>
-              <span className="text-[10px] text-red-600 dark:text-red-400 font-bold ml-1 uppercase bg-red-50 dark:bg-red-950/60 px-1.5 py-0.5 rounded border border-red-200 dark:border-red-900">
+              <span className="text-xs text-[#1d5fbf] font-medium ml-1">
                 Upgrade
               </span>
             </button>
@@ -56,24 +56,24 @@ export default function TopNavbar({
 
         <Link
           href="/inbox"
-          className="relative p-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-950/20 transition-colors"
+          className="relative p-2 rounded-md hover:bg-zinc-200 transition-colors"
           title="Open inbox"
         >
           <Bell className="w-5 h-5 text-slate-500" />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-[#c8102e] rounded-full border-2 border-white dark:border-slate-950" />
+          <span className="absolute top-2 right-2 w-2 h-2 bg-[#1d5fbf] rounded-full border-2 border-[#f2f4f7]" />
         </Link>
 
-        <div className="flex items-center gap-3 border-l border-blue-100 dark:border-blue-900/30 pl-6">
+        <div className="flex items-center gap-3 border-l border-zinc-200 pl-5">
           <div className="text-right hidden sm:block">
             <p className="text-xs font-bold text-zinc-900 dark:text-zinc-50">{session?.name || session?.email || "User"}</p>
-            <p className="text-[10px] text-[#012169] dark:text-blue-300 uppercase font-medium">{session?.role || "Member"}</p>
+            <p className="text-xs text-zinc-500">{session?.role || "Member"}</p>
           </div>
           <div className="group relative">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#012169] to-[#c8102e] text-white flex items-center justify-center font-bold cursor-pointer overflow-hidden border-2 border-transparent group-hover:border-[#012169] transition-all">
+            <div className="w-9 h-9 rounded-full bg-zinc-950 text-white flex items-center justify-center font-medium cursor-pointer overflow-hidden transition-colors">
               <User className="w-5 h-5" />
             </div>
             {/* Dropdown */}
-            <div className="absolute right-0 top-12 w-56 bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-900/30 rounded-xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <div className="absolute right-0 top-12 w-56 bg-white border border-zinc-200 rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">
               <div className="px-4 py-2 border-b border-blue-50 dark:border-blue-900/20 mb-2">
                 <p className="text-xs font-bold truncate text-zinc-900 dark:text-zinc-50">{session?.email}</p>
                 <p className="text-[10px] mt-1 font-black uppercase tracking-widest text-[#012169] dark:text-blue-300">BritSync Workspace</p>

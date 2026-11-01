@@ -37,14 +37,14 @@ const menuItems = [
 
 const NavContent = ({ pathname, setIsOpen }: { pathname: string; setIsOpen: (val: boolean) => void }) => (
   <>
-    <div className="p-8 flex items-center justify-between border-b border-blue-100/80 dark:border-blue-900/30">
-      <div className="flex items-center gap-4">
-        <div className="w-11 h-11 bg-gradient-to-br from-[#012169] to-[#c8102e] rounded-2xl flex items-center justify-center shadow-xl">
-          <Landmark className="w-6 h-6 text-white" />
+    <div className="p-5 flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 bg-zinc-950 rounded-md flex items-center justify-center">
+          <Landmark className="w-4 h-4 text-white" />
         </div>
         <div>
-          <h1 className="text-xl font-black italic tracking-tighter text-slate-900 dark:text-zinc-50 leading-none">BritCRM</h1>
-          <p className="text-[8px] font-black text-[#012169] dark:text-blue-300 uppercase tracking-[0.24em] mt-1">Built by BritSync</p>
+          <h1 className="text-sm font-semibold tracking-tight text-zinc-950 leading-none">BritCRM</h1>
+          <p className="text-xs text-zinc-500 mt-1">BritSync workspace</p>
         </div>
       </div>
       <button onClick={() => setIsOpen(false)} className="lg:hidden p-3 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-xl transition-colors">
@@ -52,7 +52,7 @@ const NavContent = ({ pathname, setIsOpen }: { pathname: string; setIsOpen: (val
       </button>
     </div>
 
-    <nav className="flex-1 px-4 py-5 space-y-1 overflow-y-auto custom-scrollbar">
+    <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto custom-scrollbar">
       {menuItems.map((item) => {
         const isActive = item.matchPrefix ? pathname.startsWith(item.href) : pathname === item.href;
         return (
@@ -61,37 +61,34 @@ const NavContent = ({ pathname, setIsOpen }: { pathname: string; setIsOpen: (val
             href={item.href}
             onClick={() => setIsOpen(false)}
             className={cn(
-              "group flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-200 border-2 border-transparent",
+              "group flex items-center justify-between px-3 py-2 rounded-md transition-colors duration-150",
               isActive
-                ? "bg-gradient-to-r from-blue-50 to-red-50 dark:from-blue-950/35 dark:to-red-950/25 border-blue-200 dark:border-blue-600/30 text-[#012169] dark:text-blue-200 font-black italic"
-                : "hover:bg-blue-50/70 dark:hover:bg-blue-950/20 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-zinc-100 hover:border-blue-100 dark:hover:border-blue-900/30"
+                ? "bg-zinc-200 text-zinc-950 font-medium"
+                : "hover:bg-zinc-100 text-zinc-600 hover:text-zinc-950"
             )}
           >
-            <div className="flex items-center gap-4">
-              <item.icon className={cn("w-4.5 h-4.5 transition-colors", isActive ? "text-[#012169] dark:text-blue-300" : "group-hover:text-[#012169] dark:group-hover:text-blue-300")} />
-              <span className="text-[11px] font-black uppercase tracking-wider">{item.name}</span>
+            <div className="flex items-center gap-3">
+              <item.icon className="w-4 h-4" />
+              <span className="text-sm">{item.name}</span>
             </div>
-            {isActive && (
-              <div className="w-1.5 h-1.5 bg-[#c8102e] rounded-full shadow-[0_0_10px_rgba(200,16,46,0.7)]" />
-            )}
           </Link>
         );
       })}
     </nav>
 
-    <div className="p-6 border-t border-blue-100/80 dark:border-blue-900/30">
+    <div className="p-3 border-t border-zinc-200">
       <Link
         href="/settings/profile"
         onClick={() => setIsOpen(false)}
         className={cn(
-          "flex items-center gap-4 px-4 py-3 rounded-2xl transition-all border-2 border-transparent",
+          "flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
           pathname.startsWith("/settings") 
-            ? "bg-[#012169] text-white font-black italic border-[#012169]" 
-            : "text-slate-600 hover:bg-blue-50 dark:hover:bg-blue-950/20 hover:text-slate-900"
+            ? "bg-zinc-200 text-zinc-950 font-medium"
+            : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
         )}
       >
         <Settings className="w-4.5 h-4.5" />
-        <span className="text-[11px] font-black uppercase tracking-wider">System Settings</span>
+        <span className="text-sm">Settings</span>
       </Link>
     </div>
   </>
@@ -112,16 +109,16 @@ export default function Sidebar({ subscription }: { subscription?: any }) {
   return (
     <>
       {/* Mobile Top Header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-blue-100/80 dark:border-blue-900/30 px-6 flex items-center justify-between z-40">
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-[#f2f4f7] border-b border-zinc-200 px-4 flex items-center justify-between z-40">
          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#012169] to-[#c8102e] rounded-xl flex items-center justify-center shadow-lg">
-              <Landmark className="w-5 h-5 text-white" />
+            <div className="w-7 h-7 bg-zinc-950 rounded-md flex items-center justify-center">
+              <Landmark className="w-4 h-4 text-white" />
             </div>
-            <span className="text-sm font-black italic tracking-tighter">BritCRM</span>
+            <span className="text-sm font-semibold tracking-tight">BritCRM</span>
          </div>
          <button 
            onClick={() => setIsOpen(true)}
-           className="w-11 h-11 bg-[#012169] rounded-xl flex items-center justify-center shadow-2xl active:scale-90 transition-all"
+           className="w-9 h-9 bg-zinc-950 rounded-md flex items-center justify-center active:scale-95 transition-transform"
          >
            <Menu className="w-5 h-5 text-white" />
          </button>
@@ -130,27 +127,27 @@ export default function Sidebar({ subscription }: { subscription?: any }) {
       {/* Mobile Sidebar Overlay */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[70] lg:hidden animate-in fade-in duration-300"
+          className="fixed inset-0 bg-black/40 z-[70] lg:hidden animate-in fade-in duration-300"
           onClick={() => setIsOpen(false)}
         />
       )}
 
       {/* Mobile Sidebar Content (Drawer) */}
       <aside className={cn(
-        "fixed left-0 top-0 h-screen w-[320px] bg-white dark:bg-slate-950 border-r-4 border-[#012169] z-[80] flex flex-col transition-transform duration-500 lg:hidden shadow-[40px_0_80px_rgba(1,33,105,0.2)]",
+        "fixed left-0 top-0 h-screen w-[320px] bg-[#f2f4f7] border-r border-zinc-200 z-[80] flex flex-col transition-transform duration-300 lg:hidden",
         isOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         <NavContent pathname={pathname} setIsOpen={setIsOpen} />
       </aside>
 
       {/* Desktop Sidebar (Permanent) */}
-      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-72 bg-white/95 dark:bg-slate-950/90 border-r border-blue-100/80 dark:border-blue-900/30 flex-col z-40 transition-all duration-300 backdrop-blur-md">
+      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-60 bg-[#f2f4f7] border-r border-zinc-200 flex-col z-40">
         <NavContent pathname={pathname} setIsOpen={setIsOpen} />
       </aside>
 
       {/* Page Content Spacing - Responsive */}
       <div className="h-20 lg:hidden" /> {/* Top header spacer */}
-      <div className="hidden lg:block w-72 flex-shrink-0" /> {/* Sidebar spacer */}
+      <div className="hidden lg:block w-60 flex-shrink-0" /> {/* Sidebar spacer */}
     </>
   );
 }

@@ -2,12 +2,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #101828;
+  --background: #f2f4f7;
+  --foreground: #18181b;
   --brit-blue: #012169;
   --brit-red: #c8102e;
   --brit-white: #ffffff;
-  --font-geist-sans: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-geist-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-geist-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -29,31 +29,35 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   color-scheme: light;
 }
 
-.brit-theme {
-  background:
-    radial-gradient(circle at top right, rgba(1, 33, 105, 0.08), transparent 42%),
-    radial-gradient(circle at bottom left, rgba(200, 16, 46, 0.07), transparent 36%),
-    linear-gradient(135deg, rgba(1, 33, 105, 0.03), transparent 30%),
-    linear-gradient(315deg, rgba(200, 16, 46, 0.03), transparent 30%),
-    var(--background);
-  background-attachment: fixed;
-}
+.brit-theme { background: var(--background); }
+.crm-canvas > main { background: var(--background); }
 
-main {
-  backdrop-filter: saturate(108%);
-}
+/* App ledger system: shared chrome and controls for every authenticated route. */
+.crm-shell :where(button, input, select, textarea) { border-radius: 6px; }
+.crm-shell :where(.rounded-\[3rem\], .rounded-\[3\.5rem\], .rounded-\[4\.5rem\], .rounded-3xl, .rounded-2xl) { border-radius: 8px; }
+.crm-shell :where(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl, .shelf-shadow) { --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; }
+.crm-shell :where(.uppercase) { letter-spacing: normal; }
+.crm-shell :where(table) { font-variant-numeric: tabular-nums; }
+.crm-shell :where(th) { font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.crm-shell :where(td) { font-size: 14px; }
+.crm-shell :where(input, select, textarea) { background-color: #fff; border-color: #e4e4e7; }
+.crm-shell :where(button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible) { outline: 2px solid #1d5fbf; outline-offset: 2px; }
+
+/* Settings uses a deliberate label / control split at every route. */
+.crm-shell .settings-tabbar { background: #f2f4f7; border-color: #e4e4e7; }
+.crm-shell .settings-tabbar a { font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 
 /* Glassmorphism Utilities */
 .glass {
-  @apply bg-white/75 dark:bg-slate-950/55 backdrop-blur-xl border border-slate-200/65 dark:border-white/10;
+  @apply bg-white border border-slate-200;
 }
 
 .glass-indigo {
-  @apply bg-blue-500/5 backdrop-blur-2xl border border-blue-500/20;
+  @apply bg-white border border-slate-200;
 }
 
 /* Scrollbar Engineering */
@@ -70,25 +74,7 @@ main {
   @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-blue-700 transition-colors;
 }
 
-/* Custom Neural Animations */
-@keyframes neural-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(1, 33, 105, 0.4); }
-  70% { box-shadow: 0 0 0 15px rgba(1, 33, 105, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
-}
-
-@keyframes infinite-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-infinite-scroll {
-  animation: infinite-scroll 40s linear infinite;
-}
-
-.animate-neural {
-  animation: neural-pulse 2s infinite;
-}
+.animate-infinite-scroll, .animate-neural { animation: none; }
 
 /* High-Fidelity Typography */
 h1, h2, h3, h4, h5, h6 {
@@ -97,11 +83,11 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer utilities {
   .responsive-modal-overlay {
-    @apply fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md;
+    @apply fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/80;
   }
   
   .responsive-modal-container {
-    @apply bg-white dark:bg-slate-950 w-full max-w-2xl max-h-[90vh] rounded-[2rem] sm:rounded-[3.5rem] shadow-2xl flex flex-col overflow-hidden border border-blue-100/80 dark:border-blue-900/30;
+    @apply bg-white dark:bg-slate-950 w-full max-w-2xl max-h-[90vh] rounded-lg flex flex-col overflow-hidden border border-zinc-200 dark:border-zinc-800;
   }
 
   .responsive-modal-header {
@@ -113,12 +99,10 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .responsive-modal-footer {
-    @apply p-6 sm:p-10 border-t border-slate-100 dark:border-slate-900 shrink-0 bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm;
+    @apply p-6 sm:p-10 border-t border-slate-100 dark:border-slate-900 shrink-0 bg-white;
   }
 
-  .shelf-shadow {
-    box-shadow: 0 36px 90px -24px rgba(1, 33, 105, 0.18), 0 24px 50px -30px rgba(200, 16, 46, 0.2);
-  }
+  .shelf-shadow { --tw-shadow: 0 0 #0000; }
 }
 
 .custom-scrollbar::-webkit-scrollbar {
