@@ -60,7 +60,7 @@ export const mcpProtocolLayers: McpProtocolLayer[] = [
   {
     layer: "Tools",
     standardExpectation: "Model-controlled actions exposed through tools/list and tools/call with names, descriptions, and input schemas.",
-    britcrmStatus: "Implemented with 50 CRM tools covering inbox, leads, outreach, forms, calendar, billing, and admin.",
+    britcrmStatus: "Implemented with CRM tools covering inbox, leads, outreach, forms, calendar, billing, and admin.",
     agentUse: "Call tools after reading context. Use preview/confirm flows for writes that affect customers, mail, calendar, billing, or admin settings.",
   },
   {
@@ -141,6 +141,7 @@ export const BRITCRM_ALL_TOOLS = [
   "admin.pricing.list_plans",
   "admin.pricing.upsert_plan",
   "admin.pricing.upsert_discount_event",
+  "admin.users.create",
   "admin.users.search",
   "admin.users.update",
   "admin.system_email.update_profile",
@@ -249,9 +250,9 @@ export const mcpDocsSections: McpDocsSection[] = [
     workflow: [
       "Inspect operations snapshots and current plans.",
       "Create or update pricing plans and promotional discount events.",
-      "Update system email profiles and user access with pre-authorized admin confirmation.",
+      "Create user accounts, then manage user access and system email profiles with pre-authorized admin confirmation.",
     ],
-    tools: ["admin.pricing.list_plans", "admin.pricing.upsert_plan", "admin.pricing.upsert_discount_event", "admin.users.search", "admin.users.update", "admin.system_email.update_profile", "admin.operations.snapshot"],
+    tools: ["admin.pricing.list_plans", "admin.pricing.upsert_plan", "admin.pricing.upsert_discount_event", "admin.users.create", "admin.users.search", "admin.users.update", "admin.system_email.update_profile", "admin.operations.snapshot"],
   },
 ];
 
@@ -818,6 +819,16 @@ export const mcpToolGroups: McpToolGroup[] = [
         returns: "Preview or saved offer and public preview.",
         dashboardImpact: "Changes pricing offers shown to users when confirmed.",
         safety: "Check dates and discount percent before confirm.",
+      },
+      {
+        name: "admin.users.create",
+        purpose: "Create a CRM user account with an active owned organization.",
+        writes: true,
+        input: "name, email, password (write-only), role='USER', organizationName?, plan='personal', subscriptionStatus='trialing', seatLimit=2, confirm=true.",
+        example: { name: "Jane Client", email: "jane@example.com", password: "StrongPassword123", plan: "personal", confirm: true },
+        returns: "Created user and organization summary; never returns the password.",
+        dashboardImpact: "Creates an active user, their owned organization, and an active organization-admin membership.",
+        safety: "Available only to ADMIN tokens. Preview with confirm=false when reviewing account details; do not retain or expose the password.",
       },
       {
         name: "admin.users.search",

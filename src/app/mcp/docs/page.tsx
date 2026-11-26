@@ -131,7 +131,7 @@ export default function McpDocsPage() {
               {[
                 ["Transport", "Streamable HTTP"],
                 ["Endpoint", "/api/mcp"],
-                ["Tool Count", "50 tools"],
+                ["Tool Catalog", "Discover with tools/list"],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-950">
                   <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">{label}</p>

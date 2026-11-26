@@ -216,7 +216,7 @@ export default async function McpSettingsPage() {
             icon: Crown,
             description: "Manage pricing plans, discount events, trials, users, system email profiles, and operations snapshots.",
             workflow: ["Preview admin changes with confirm false.", "Apply only after approval.", "Audit operations and activity after changes."],
-            tools: ["admin.pricing.list_plans", "admin.pricing.upsert_plan", "admin.pricing.upsert_discount_event", "admin.users.search", "admin.users.update", "admin.system_email.update_profile", "admin.operations.snapshot"],
+            tools: ["admin.pricing.list_plans", "admin.pricing.upsert_plan", "admin.pricing.upsert_discount_event", "admin.users.create", "admin.users.search", "admin.users.update", "admin.system_email.update_profile", "admin.operations.snapshot"],
           },
         ]
       : []),

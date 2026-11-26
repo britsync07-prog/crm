@@ -22,7 +22,7 @@ export function GET() {
     "- Calendar availability, booking, LiveKit meeting rooms, and no double-booking checks.",
     "- Billing clients, invoices, quotations, payments, discounts, and balance due tracking.",
     "- Admin pricing controls for plans, discount events, trials, users, SMTP profiles, and operations.",
-    "- Unified MCP server with 50 tools for account-bound AI agents.",
+    "- Unified MCP server with account-bound tools for AI agents.",
     "",
     "## Public Pages",
     "",

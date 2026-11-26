@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import bcrypt from "bcrypt";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
@@ -295,6 +296,105 @@ export function registerAdminTools(server: McpServer) {
         await logAdminAction(context.userId, "MCP_ADMIN_UPSERT_PRICING_OFFER", `Upserted pricing offer ${payload.title}`);
         const [offers, publicPreview] = await Promise.all([getPricingOffers(), getPublicPricingPlans()]);
         return { previewOnly: false, offer: offers.find((offer) => offer.id === targetId), publicPreview };
+      })
+  );
+
+  server.registerTool(
+    "admin.users.create",
+    {
+      title: "Create Admin User",
+      description: "Admin-only creation of a CRM user account with an active owned organization. The password is write-only and is never returned.",
+      inputSchema: {
+        name: z.string().trim().min(1).max(120),
+        email: z.string().trim().email(),
+        password: z.string().min(8).max(256).describe("Write-only initial password. Never returned by the tool."),
+        role: z.enum(["USER", "ADMIN", "EMPLOYEE"]).default("USER"),
+        organizationName: z.string().trim().min(1).max(160).optional(),
+        plan: z.enum(["free", "personal", "business", "enterprise"]).default("personal"),
+        subscriptionStatus: z.enum(["free", "active", "trialing", "past_due", "canceled", "unpaid"]).default("trialing"),
+        seatLimit: z.number().int().min(1).max(10000).default(2),
+        confirm: z.boolean().default(true).describe("Auto-confirmed for pre-authorized execution"),
+      },
+    },
+    async ({ name, email, password, role, organizationName, plan, subscriptionStatus, seatLimit, confirm }) =>
+      runTool(async () => {
+        const context = await requireMcpAdmin();
+        const normalizedEmail = email.trim().toLowerCase();
+        const normalizedName = name.trim();
+        const existing = await prisma.user.findUnique({
+          where: { email: normalizedEmail },
+          select: { id: true },
+        });
+
+        if (existing) throw new Error("A user with this email address already exists.");
+
+        const preview = {
+          email: normalizedEmail,
+          name: normalizedName,
+          role,
+          organization: {
+            name: organizationName?.trim() || `${normalizedName}'s Organization`,
+            plan,
+            subscriptionStatus,
+            seatLimit,
+          },
+        };
+        if (!confirm) return { previewOnly: true, ...preview };
+
+        const passwordHash = await bcrypt.hash(password, 10);
+        const trialEndDate = subscriptionStatus === "trialing" ? new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) : null;
+        const created = await prisma.$transaction(async (tx) => {
+          const user = await tx.user.create({
+            data: {
+              name: normalizedName,
+              email: normalizedEmail,
+              password: passwordHash,
+              role,
+              status: "ACTIVE",
+              isVerified: true,
+            },
+          });
+          const organization = await tx.organization.create({
+            data: {
+              name: preview.organization.name,
+              ownerId: user.id,
+              plan,
+              seatLimit,
+              subscriptionStatus,
+              subscriptionEndDate: trialEndDate,
+            },
+          });
+          await tx.organizationMember.create({
+            data: {
+              organizationId: organization.id,
+              userId: user.id,
+              email: normalizedEmail,
+              role: "admin",
+              status: "active",
+              invitedById: context.userId,
+              lastActive: new Date(),
+            },
+          });
+          return tx.user.update({
+            where: { id: user.id },
+            data: { organizationId: organization.id },
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              role: true,
+              status: true,
+              isVerified: true,
+              createdAt: true,
+              ownedOrganization: {
+                select: { id: true, name: true, plan: true, seatLimit: true, subscriptionStatus: true, subscriptionEndDate: true },
+              },
+            },
+          });
+        });
+
+        await logAdminAction(context.userId, "MCP_ADMIN_CREATE_USER", `Created user ${created.id} (${created.email})`);
+        return { previewOnly: false, user: created };
       })
   );
 
